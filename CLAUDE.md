@@ -16,10 +16,10 @@
 - Português do Brasil, direto. O material ensina antes de cobrar.
 
 ## Prioridade
-Específicos valem 160 dos 220 pontos objetivos, mais 30 da discursiva: são a prioridade de estudo e a única pauta dos podcasts. Básicos mantêm o mínimo e evitam zero.
+Específicos valem 160 dos 220 pontos objetivos, mais 30 da discursiva: são a prioridade de estudo e a única pauta dos podcasts. Os básicos também são estudados: um item por dia útil, além das 5 questões, e têm o mesmo formato de conteúdo.
 
 ## Arquitetura
-- Fontes em texto (**locais, fora do Git**): `conteudo/`, `questoes/`, `redacao/`, `dados/`, `notebooklm/`.
+- Fontes em texto (**locais, fora do Git**): `conteudo/`, `questoes/`, `redacao/`, `dados/`, `notebooklm/`, `provas/` (PDFs oficiais baixados com autorização).
 - O repositório é **público**: só entra conteúdo cifrado (`site/acervo.js`). Nunca fazer commit das fontes em texto, da senha ou do PDF do edital.
 - `tools/build.ps1` cifra (PBKDF2-SHA256 + AES-256-CBC + HMAC); `tools/publicar.ps1` gera, faz commit e envia; `tools/restaurar.ps1` recupera as fontes a partir do acervo; `tools/servir.ps1` é o servidor local.
 - Tudo em PowerShell 5.1 e JavaScript puro, sem dependências.
@@ -27,9 +27,15 @@ Específicos valem 160 dos 220 pontos objetivos, mais 30 da discursiva: são a p
 - Depois de alterar fontes: `tools/publicar.ps1`.
 
 ## Formatos
-- `conteudo/<disciplina>-<nn>-<slug>.md`: primeira linha `# Título`; seção final `## Síntese para revisão` com linhas `- **Termo**: definição` (viram flashcards).
+- `conteudo/<disciplina>-<nn>-<slug>.md`: `# Título`; conceitos e fundamentação; `## Mapa mental` (lista aninhada, 2 espaços por nível, um só nó raiz); `## Como a banca cobra` (atenção e pegadinhas); `## Resumo final` com linhas `- **Termo**: definição` (viram flashcards).
+- `dados/itens.json`: liga cada texto aos números dos itens do edital e a 5 a 10 questões. Item sem texto aparece no site como rascunho.
+- Questões por item: preferir as de prova FGV (conferidas em caderno e gabarito definitivo); as autorais completam e são identificadas.
+- `dados/programa.json` é gerado por `tools/gerar_programa.ps1` a partir de `docs/conteudo-programatico.md`.
 - `questoes/*.json`: lista de `{id, disc, tema, tipo, enunciado, alts[5], correta (0-4), comentarios[5], aprendizado}`.
 - Códigos de disciplina: `port ingl rlm cons admin adm dados cont trib legt adua`.
+
+## Layout
+Painel em azul-marinho, barra lateral agrupada com ícones, blocos de borda fina, sem personagens ou marcas de terceiros. `site/painel.js` tem a página inicial e o ranking semanal (referências de 2023 na constante `REF`).
 
 ## Skills
 `.claude/skills/`: `material`, `questoes-fgv`, `podcasts`, `redacao`, `analise-evolucao`.

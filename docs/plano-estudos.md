@@ -4,11 +4,11 @@
 | Quando | O que | Tempo |
 |---|---|---|
 | Dia útil, no trabalho | 2 a 5 podcasts (só específicos) | passivo, não conta como estudo |
-| Dia útil, estudo | 45 min teoria do dia · 30 min questões (10 específicas + 5 básicas) · 15 min erros e flashcards | 1h30 (mín. 1h) |
+| Dia útil, estudo | 40 min conteúdo específico · 20 min um item básico · 25 min questões (10 específicas + 5 básicas) · 15 min erros, mapa mental e flashcards | 1h40 (mín. 1h) |
 | Sábado | Simulado e correção | 3h a 5h |
 | Domingo | Redação (a partir da semana 2) e revisão dos erros | 1h30 a 2h |
 
-Com 1h no dia: questões e erros são mantidos; a teoria encolhe.
+Com 1h no dia: 30 min específico, 10 min básico, 15 min questões e 5 min erros. Os itens básicos são muitos (cerca de 100): não cabem todos até a prova nesse ritmo, então os simulados definem quais vêm primeiro.
 
 ## Fases
 | Fase | Semanas | Foco | Simulado de sábado |
@@ -32,7 +32,7 @@ Com 1h no dia: questões e erros são mantidos; a teoria encolhe.
 | 9 | Solidariedade, isenções, ilícitos | Lacunas | Lacunas | Processos, AFC, Quioto, OEA, Remessa Conforme |
 
 ## Básicos (rotação diária, 5 questões)
-Seg: Português · Ter: Constitucional e Administrativo · Qua: Fluência em Dados · Qui: RLM e Estatística · Sex: Inglês e Administração. Teoria dos básicos entra pelo que os simulados apontarem.
+Seg: Português · Ter: Constitucional e Administrativo · Qua: Fluência em Dados · Qui: RLM e Estatística · Sex: Inglês e Administração. Cada dia traz também o próximo item não estudado da disciplina (nas terças e sextas, as duas disciplinas se alternam por semana). Os simulados podem antecipar itens.
 
 ## Redação
 - A partir da semana 2, uma por semana: **um modelo comentado** (no padrão da banca) e **um tema para você escrever** (a ser corrigido).

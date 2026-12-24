@@ -9,6 +9,20 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+  <symbol id="i-marca" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 16v-4M12 16V8M16 16v-6"/></symbol>
+  <symbol id="i-painel" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+  <symbol id="i-plano" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></symbol>
+  <symbol id="i-livro" viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-8-1v14c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1zv14"/></symbol>
+  <symbol id="i-mapa" viewBox="0 0 24 24"><path d="M3 10h6v4H3zM15 3h6v4h-6zM15 17h6v4h-6zM9 12h3V5h3M12 12v7h3"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h4v6H4zM16 14h4v6h-4z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 12l3 3 5-6"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-volta" viewBox="0 0 24 24"><path d="M5 9a8 8 0 1 1-1 5M5 4v5h5"/></symbol>
+  <symbol id="i-cartas" viewBox="0 0 24 24"><path d="M8 8h12v12H8zM4 16V4h12"/></symbol>
+  <symbol id="i-pena" viewBox="0 0 24 24"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></symbol>
+  <symbol id="i-grafico" viewBox="0 0 24 24"><path d="M4 4v16h16M7 15l4-5 3 3 5-7"/></symbol>
+</svg>
 <div id="porta" class="porta">
   <form id="entrar">
     <p class="sobre">Receita Federal 2026 · Analista-Tributário</p>
@@ -20,21 +34,34 @@
   </form>
 </div>
 <div id="app" hidden>
+  <nav id="menu" aria-label="Principal">
+    <a class="marca" href="#/"><svg><use href="#i-marca"/></svg>Caderno ATRFB</a>
+    <p>Estudo</p>
+    <a href="#/"><svg><use href="#i-painel"/></svg>Painel</a>
+    <a href="#/plano"><svg><use href="#i-plano"/></svg>Plano</a>
+    <a href="#/conteudo"><svg><use href="#i-livro"/></svg>Conteúdo</a>
+    <a href="#/mapas"><svg><use href="#i-mapa"/></svg>Mapas mentais</a>
+    <a href="#/podcasts"><svg><use href="#i-audio"/></svg>Podcasts</a>
+    <p>Treino</p>
+    <a href="#/questoes"><svg><use href="#i-check"/></svg>Minisimulado</a>
+    <a href="#/simulado"><svg><use href="#i-relogio"/></svg>Simulado</a>
+    <a href="#/revisao"><svg><use href="#i-volta"/></svg>Revisão</a>
+    <a href="#/cartoes"><svg><use href="#i-cartas"/></svg>Flashcards</a>
+    <a href="#/redacao"><svg><use href="#i-pena"/></svg>Redação</a>
+    <p>Acompanhamento</p>
+    <a href="#/desempenho"><svg><use href="#i-grafico"/></svg>Desempenho</a>
+  </nav>
   <header>
     <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-    <a class="marca" href="#/">Caderno <b>ATRFB</b></a>
+    <span id="titulo">Painel</span>
     <span id="contagem"></span>
     <button id="tema" type="button">Tema</button>
     <button id="sair" type="button">Bloquear</button>
   </header>
-  <nav id="menu" aria-label="Principal">
-    <a href="#/">Hoje</a><a href="#/plano">Plano</a><a href="#/teoria">Teoria</a><a href="#/podcasts">Podcasts</a>
-    <a href="#/questoes">Minisimulado</a><a href="#/simulado">Simulado</a><a href="#/revisao">Revisão</a><a href="#/cartoes">Flashcards</a>
-    <a href="#/redacao">Redação</a><a href="#/desempenho">Desempenho</a>
-  </nav>
   <main id="tela" tabindex="-1"></main>
 </div>
 <script src="acervo.js"></script>
 <script src="app.js"></script>
+<script src="painel.js"></script>
 </body>
 </html>

@@ -11,7 +11,7 @@ Set-Location $raiz
 if (-not (Test-Path '.git')) { & $git init -b main; & $git remote add origin https://github.com/raymz1990/Receita26.git }
 & $git add -A
 # Trava: o repositório é público; nenhuma fonte em texto pode entrar.
-$vazou = & $git diff --cached --name-only | Where-Object { $_ -match '^(conteudo|questoes|redacao|dados|notebooklm|edital|_referencia_transpetro)/' }
+$vazou = & $git diff --cached --name-only | Where-Object { $_ -match '^(conteudo|questoes|redacao|dados|notebooklm|provas|edital|_referencia_transpetro)/' }
 if ($vazou) { & $git reset; throw "Publicação abortada: fontes em texto no commit: $($vazou -join ', ')" }
 & $git commit -m $Mensagem
 if ($LASTEXITCODE -ne 0) { throw 'O commit falhou (se for a primeira vez, configure user.name e user.email no Git).' }
