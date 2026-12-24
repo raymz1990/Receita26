@@ -216,7 +216,7 @@ function paginaItem(tela, disc, num) {
   <ul class="linhas">${feito(`item-${disc}-${num}`, "Item estudado")}</ul>
   <h2>O que o edital pede</h2><ul>${(u.filhos.length ? u.filhos : [u]).map(x => `<li>${x.num}. ${esc(x.titulo)}</li>`).join("")}</ul>`;
   if (docs.length) {
-    tela.insertAdjacentHTML("beforeend", docs.map(htmlDoc).join(""));
+    tela.insertAdjacentHTML("beforeend", docs.map(d => docs.length === 1 ? htmlDoc(d).replace(/<h1>.*?<\/h1>/, "") : htmlDoc(d)).join(""));
     blocoQuestoes(tela, docs, oficiaisDe(disc, num));
   } else {
     tela.insertAdjacentHTML("beforeend", `<h2>Mapa mental (estrutura do edital)</h2>${desenharMapa(arvoreDoEdital(u), false)}
