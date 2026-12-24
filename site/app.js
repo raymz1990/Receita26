@@ -208,6 +208,12 @@ function paginaDoc(tela, id) {
   tela.innerHTML = `<p><a href="#/conteudo/${t.disc}">${DISC[t.disc][0]}</a></p>${htmlDoc(t)}<ul class="linhas">${feito("lido-" + t.id, "Tema estudado")}</ul>`;
   blocoQuestoes(tela, [t]);
 }
+// atalhos para o item vizinho da mesma disciplina
+function rodapeItens(disc, num) {
+  const l = unidades(disc), i = l.findIndex(x => x.num === num);
+  const atalho = (u, classe, rotulo) => u ? `<a class="${classe}" href="#/conteudo/${disc}/${u.num}"><small>${rotulo}</small>${u.num}. ${esc(curto(u.titulo))}</a>` : "";
+  return `<div class="vizinhos" role="navigation" aria-label="Item anterior e próximo">${atalho(l[i - 1], "ant", "← Item anterior")}${atalho(l[i + 1], "prox", "Próximo item →")}</div>`;
+}
 function paginaItem(tela, disc, num) {
   const u = unidades(disc).find(x => x.num === num);
   if (!u) return void (location.hash = "#/conteudo/" + disc);
@@ -223,6 +229,7 @@ function paginaItem(tela, disc, num) {
     ${["Conceitos e fundamentação", "Como a banca cobra: atenção e pegadinhas", "Resumo final"].map(h => `<h2>${h}</h2><p class="fraco">A construir.</p>`).join("")}`);
     if (oficiaisDe(disc, num).length) blocoQuestoes(tela, [], oficiaisDe(disc, num));
   }
+  tela.insertAdjacentHTML("beforeend", rodapeItens(disc, num));
 }
 
 /* ---------- telas ---------- */const semanaAtual = () => [...A.plano.semanas].reverse().find(s => s.inicio <= dia());

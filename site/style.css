@@ -98,3 +98,8 @@ details{margin:1rem 0}summary{cursor:pointer;color:var(--acento)}
  #contagem{font-size:.72rem}
  .mapa li{display:block}.mapa ul{margin-left:.4rem}.mapa ul>li::before{top:1.1rem;width:.8rem}.mapa .no{max-width:100%}
 }
+
+.vizinhos{display:flex;justify-content:space-between;gap:12px;margin:32px 0 8px}
+.vizinhos a{flex:0 1 48%;min-width:0;padding:12px 14px;display:block;border:1px solid var(--filete);border-radius:8px;background:var(--faixa);text-decoration:none;overflow-wrap:anywhere}
+.vizinhos small{display:block;opacity:.7;margin-bottom:4px}
+.vizinhos .prox{margin-left:auto;text-align:right}
