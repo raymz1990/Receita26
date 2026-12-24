@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Caderno ATRFB</title>
+<script>try{if(localStorage.getItem("rfb26_tema")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="porta" class="porta">
+  <form id="entrar">
+    <p class="sobre">Receita Federal 2026 · Analista-Tributário</p>
+    <h1>Caderno de estudos</h1>
+    <label for="senha">Senha de acesso</label>
+    <input id="senha" type="password" autocomplete="current-password" required>
+    <button type="submit" class="principal">Abrir</button>
+    <p id="aviso" role="alert"></p>
+  </form>
+</div>
+<div id="app" hidden>
+  <header>
+    <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <a class="marca" href="#/">Caderno <b>ATRFB</b></a>
+    <span id="contagem"></span>
+    <button id="tema" type="button">Tema</button>
+    <button id="sair" type="button">Bloquear</button>
+  </header>
+  <nav id="menu" aria-label="Principal">
+    <a href="#/">Hoje</a><a href="#/plano">Plano</a><a href="#/teoria">Teoria</a><a href="#/podcasts">Podcasts</a>
+    <a href="#/questoes">Minisimulado</a><a href="#/simulado">Simulado</a><a href="#/revisao">Revisão</a><a href="#/cartoes">Flashcards</a>
+    <a href="#/redacao">Redação</a><a href="#/desempenho">Desempenho</a>
+  </nav>
+  <main id="tela" tabindex="-1"></main>
+</div>
+<script src="acervo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

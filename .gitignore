@@ -1,0 +1,10 @@
+# Repositório público: nada de fonte em texto. O conteúdo vai cifrado em site/acervo.js.
+conteudo/
+questoes/
+redacao/
+dados/
+notebooklm/
+edital/
+_referencia_transpetro/
+.claude/settings.local.json
+*.senha
