@@ -5,6 +5,18 @@ $raiz = Split-Path -Parent $PSScriptRoot
 if (-not $Saida) { $Saida = Join-Path $raiz 'site\acervo.js' }
 $utf8 = New-Object Text.UTF8Encoding($false)
 
+$senha = $env:RFB_SENHA
+if (-not $senha) {
+  $s1 = Read-Host 'Senha de acesso ao site' -AsSecureString
+  $s2 = Read-Host 'Repita a senha' -AsSecureString
+  $abrir = { param($s) [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($s)) }
+  $senha = & $abrir $s1
+  if ($senha -cne (& $abrir $s2)) { throw 'As senhas não conferem.' }
+}
+# O acervo fica público: senha curta pode ser descoberta por tentativa.
+if ($senha.Length -lt 12) { throw 'Use uma senha de pelo menos 12 caracteres (uma frase serve).' }
+
+# as fontes sao lidas depois da senha, para publicar o que esta no disco neste momento
 $arquivos = [ordered]@{}
 foreach ($pasta in 'conteudo', 'questoes', 'redacao', 'dados') {
   $dir = Join-Path $raiz $pasta
@@ -16,17 +28,6 @@ foreach ($pasta in 'conteudo', 'questoes', 'redacao', 'dados') {
     $arquivos[$rel] = $texto
   }
 }
-
-$senha = $env:RFB_SENHA
-if (-not $senha) {
-  $s1 = Read-Host 'Senha de acesso ao site' -AsSecureString
-  $s2 = Read-Host 'Repita a senha' -AsSecureString
-  $abrir = { param($s) [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($s)) }
-  $senha = & $abrir $s1
-  if ($senha -cne (& $abrir $s2)) { throw 'As senhas não conferem.' }
-}
-# O acervo fica público: senha curta pode ser descoberta por tentativa.
-if ($senha.Length -lt 12) { throw 'Use uma senha de pelo menos 12 caracteres (uma frase serve).' }
 
 $json = @{ gerado = (Get-Date -Format 'yyyy-MM-dd HH:mm'); arquivos = $arquivos } | ConvertTo-Json -Depth 5 -Compress
 $rng = [Security.Cryptography.RandomNumberGenerator]::Create()
