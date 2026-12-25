@@ -208,10 +208,10 @@ function paginaDoc(tela, id) {
   tela.innerHTML = `<p><a href="#/conteudo/${t.disc}">${DISC[t.disc][0]}</a></p>${htmlDoc(t)}<ul class="linhas">${feito("lido-" + t.id, "Tema estudado")}</ul>`;
   blocoQuestoes(tela, [t]);
 }
-// atalhos para o item vizinho da mesma disciplina
+// atalhos para o item vizinho; no começo ou no fim da disciplina, passa para a disciplina ao lado
 function rodapeItens(disc, num) {
-  const l = unidades(disc), i = l.findIndex(x => x.num === num);
-  const atalho = (u, classe, rotulo) => u ? `<a class="${classe}" href="#/conteudo/${disc}/${u.num}"><small>${rotulo}</small>${u.num}. ${esc(curto(u.titulo))}</a>` : "";
+  const l = Object.keys(DISC).flatMap(k => unidades(k).map(u => ({ ...u, disc: k }))), i = l.findIndex(x => x.disc === disc && x.num === num);
+  const atalho = (u, classe, rotulo) => u ? `<a class="${classe}" href="#/conteudo/${u.disc}/${u.num}"><small>${rotulo}${u.disc === disc ? "" : " · " + DISC[u.disc][0]}</small>${u.num}. ${esc(curto(u.titulo))}</a>` : "";
   return `<div class="vizinhos" role="navigation" aria-label="Item anterior e próximo">${atalho(l[i - 1], "ant", "← Item anterior")}${atalho(l[i + 1], "prox", "Próximo item →")}</div>`;
 }
 function paginaItem(tela, disc, num) {
